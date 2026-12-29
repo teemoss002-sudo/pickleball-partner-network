@@ -94,6 +94,7 @@
     <button data-v="matches">Matches <span id="matchCount"></span></button>
     <button data-v="messages">Messages</button>
     <button data-v="profile">My Profile</button>
+    <button data-v="shop">Shop</button>
     <button data-v="pricing" class="probtn">Go Pro</button>
   </nav>
 </div></header>
@@ -235,6 +236,21 @@
           <p class="sub" style="margin-top:10px">Production note: DUPR and tournament-platform APIs require partner approval.
           The MVP works without them — ratings are entered manually and marked unverified until an API connection exists.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOP -->
+  <section id="v-shop" class="view">
+    <div class="toolbar"><h2>Pro's picks</h2><span class="pill lime">Curated by a pro player</span><span class="pill" id="cartPill">Cart: 0 items</span></div>
+    <p class="sub" style="margin:-4px 0 14px">Gear your partner would recommend — no fluff. <i>Demo storefront: in production, buys go through affiliate links or a fulfillment partner (no inventory held), and PPN earns commission on every sale.</i></p>
+    <div class="grid" id="shopGrid"></div>
+    <div class="card" style="margin-top:16px;background:var(--navy);color:#fff;border-color:var(--navy)">
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+        <div style="flex:1;min-width:240px"><b style="font-size:19px">Tournament Starter Kit</b>
+        <div style="color:#9fb4cc;font-size:13px">Pro paddle + 3-pack balls + visor + grip tape — everything for your first event with your new partner.</div></div>
+        <div><span style="text-decoration:line-through;color:#9fb4cc">$201</span> <b style="font-size:24px;color:var(--lime)">$164.99</b></div>
+        <button class="btn lime sm" style="width:auto;padding:12px 20px" onclick="addCart(this,'Tournament Starter Kit')">Add bundle to cart</button>
       </div>
     </div>
   </section>
@@ -474,10 +490,31 @@ window.bookSession=(i,j)=>{
   toast(`<b>Session booked.</b> ${s[0]} at ${v.name} — add it to your calendar below.`);
 };
 
+/* Shop — curated gear (affiliate model in production, demo checkout here) */
+const PRODUCTS=[
+ {name:'Control Pro 16mm Carbon Paddle',desc:'Thermoformed, elongated handle — the control-first paddle for 4.0+ doubles partners.',price:129.99,tag:"Pro's pick",emoji:'🏓'},
+ {name:'Power Strike 14mm Raw Carbon Paddle',desc:'Low swing weight, big sweet spot. Built for the aggressive third-shot player.',price:119.99,tag:'Best seller',emoji:'🏓'},
+ {name:'Tournament Balls — 3 Pack (40-hole)',desc:'Official outdoor tournament ball. The pack every partner keeps in their bag.',price:11.99,tag:'Essential',emoji:'🟡'},
+ {name:'Performance Visor',desc:'UPF 50, moisture-wicking band, stays put on the third-shot sprint.',price:24.99,tag:"Pro's pick",emoji:'🧢'},
+ {name:'Overgrip Tape — 3 Pack',desc:'Tacky, sweat-absorbing overgrips. Fresh grip = confident hands in a rally.',price:12.99,tag:'Essential',emoji:'🎗️'},
+ {name:'Court Duffel Bag',desc:'Fits 3 paddles, shoes and a change of clothes. Tournament-weekend ready.',price:59.99,tag:'New',emoji:'🎒'}];
+let cart=0;
+window.addCart=(btn,name)=>{cart++;$('cartPill').textContent='Cart: '+cart+' item'+(cart>1?'s':'');
+  toast(`<b>${name}</b> added to cart. Demo storefront — production checkout uses affiliate links / a fulfillment partner.`);};
+function renderShop(){
+  $('shopGrid').innerHTML=PRODUCTS.map(p=>`<article class="card player">
+    <div style="height:120px;background:linear-gradient(135deg,#eef3f8,#f7fbf0);display:grid;place-items:center;font-size:52px">${p.emoji}</div>
+    <div style="padding:14px 18px 0"><span class="tag" style="background:#f2fbd9">${p.tag}</span>
+      <div class="pname" style="margin-top:8px">${p.name}</div><div class="meta" style="margin-top:4px">${p.desc}</div></div>
+    <div class="pfoot"><b style="font-size:19px">$${p.price.toFixed(2)}</b>
+      <button class="btn lime sm" onclick="addCart(this,'${p.name.replace(/'/g,'')}')">Add to cart</button></div>
+  </article>`).join('');
+}
+
 // init
 $('fTour').innerHTML='<option value="">Any / recreational</option>'+TOURNAMENTS.map(t=>`<option value="${t.id}">${t.name}</option>`).join('');
 if(state.partnerId){$('heroPartner').textContent='Confirmed ✓';$('heroPartner').style.color='#15803d';}
-fillProfile();renderTournaments();renderVenues();render();renderMatches();renderThread();updLbl();
+fillProfile();renderTournaments();renderVenues();renderShop();render();renderMatches();renderThread();updLbl();
 </script>
 </body>
 </html>
