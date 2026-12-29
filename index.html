@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pickleball Partner Network — Find your next doubles partner</title>
+<style>
+  :root{--navy:#0b1e35;--navy2:#122c4c;--lime:#b8e62e;--lime2:#8fce00;--ink:#16202e;--mut:#677586;--line:#dfe6ec;--bg:#f4f6f8;--card:#fff;--gold:#c99a2e;--red:#c2410c}
+  *{box-sizing:border-box} body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+  a{color:inherit} button,input,select{font:inherit}
+  .top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20}
+  .topin{max-width:1220px;margin:auto;display:flex;align-items:center;gap:18px;padding:12px 20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em}
+  .ball{width:36px;height:36px;border-radius:50%;background:var(--lime);color:var(--navy);display:grid;place-items:center;font-size:19px;box-shadow:inset -4px -4px 0 rgba(0,0,0,.12)}
+  .logo small{display:block;font-weight:600;color:#9fb4cc;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+  nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+  nav button{background:none;border:0;color:#c7d4e6;padding:8px 13px;border-radius:8px;cursor:pointer;font-weight:600}
+  nav button.on,nav button:hover{background:#1d3a5f;color:#fff}
+  .probtn{background:var(--lime)!important;color:var(--navy)!important}
+  .wrap{max-width:1220px;margin:auto;padding:22px 20px 70px}
+  .hero{background:linear-gradient(120deg,var(--navy) 55%,var(--navy2));color:#fff;border-radius:18px;padding:34px;display:grid;grid-template-columns:1.5fr 1fr;gap:24px;overflow:hidden;position:relative}
+  .hero h1{font-size:clamp(28px,4vw,44px);line-height:1.08;margin:8px 0 10px}
+  .hero p{color:#b9cadd;max-width:560px;margin:0}
+  .eyebrow{color:var(--lime);font-weight:800;letter-spacing:.18em;font-size:11px;text-transform:uppercase}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+  .stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px}
+  .stat b{font-size:22px;display:block}.stat span{color:#9fb4cc;font-size:12px}
+  .court{align-self:center;background:#eaf6ff;border-radius:14px;padding:16px;color:var(--navy);transform:rotate(1deg)}
+  .court h3{margin:0 0 8px}.score{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:8px 0;font-size:13px}
+  .layout{display:grid;grid-template-columns:300px 1fr;gap:18px;margin-top:18px;align-items:start}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 1px 3px rgba(16,42,67,.05)}
+  .card h2,.card h3{margin:0 0 4px}.sub{color:var(--mut);font-size:13px;margin:0 0 14px}
+  label{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;display:block;margin:14px 0 6px}
+  select,input[type=text],input[type=number],input[type=email],textarea{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:#fff}
+  input[type=range]{width:100%;accent-color:var(--lime2)}
+  .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .seg button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 4px;cursor:pointer;font-weight:700;font-size:12px}
+  .seg button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .chk{display:flex;gap:8px;align-items:center;font-size:13px;text-transform:none;letter-spacing:0;color:var(--ink);font-weight:500;margin:8px 0}
+  .chk input{accent-color:var(--lime2);width:16px;height:16px}
+  .btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:11px 16px;font-weight:750;cursor:pointer;width:100%}
+  .btn.lime{background:var(--lime);color:var(--navy)} .btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)} .btn.sm{width:auto;padding:8px 13px;font-size:13px}
+  .btn:disabled{opacity:.55;cursor:default}
+  .toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .toolbar h2{margin-right:auto}.pill{background:#eef3f8;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700}
+  .pill.lime{background:#f2fbd9;border-color:#d4eda0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+  .player{padding:0;overflow:hidden;display:flex;flex-direction:column}
+  .phead{padding:18px 18px 0;display:flex;gap:12px}
+  .ava{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:19px;flex:none}
+  .pname{font-weight:800;font-size:17px;line-height:1.2}.meta{color:var(--mut);font-size:12.5px}
+  .ver{color:#15803d;font-weight:800;font-size:11px}
+  .scorebar{display:flex;align-items:center;gap:10px;padding:14px 18px 0}
+  .ring{width:58px;height:58px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;color:var(--navy);
+    background:conic-gradient(var(--lime) calc(var(--p)*1%),#e6edf2 0)}
+  .ring i{background:#fff;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-style:normal}
+  .bar{height:8px;background:#e6edf2;border-radius:99px;overflow:hidden;flex:1}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--lime2),var(--lime))}
+  .ratings{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 18px 0;text-align:center}
+  .ratings div{background:#f6f8fa;border-radius:10px;padding:8px 2px}.ratings b{display:block;font-size:16px}.ratings span{font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;padding:12px 18px 0}.tag{font-size:11px;font-weight:700;background:#eef3f8;border-radius:999px;padding:4px 9px;color:#41546a}
+  .why{margin:12px 18px 0;background:#f7fbf0;border:1px solid #e2f0bd;border-radius:10px;padding:10px 12px;font-size:12.5px;color:#3d5210}
+  .why b{display:block;margin-bottom:3px}
+  .pfoot{margin-top:auto;padding:14px 18px 18px;display:flex;gap:8px}.pfoot .btn{flex:1}
+  .empty{padding:44px;text-align:center;color:var(--mut)}
+  .view{display:none}.view.on{display:block}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .titem{display:flex;gap:14px;padding:16px 0;border-top:1px solid var(--line)}.titem:first-of-type{border-top:0}
+  .date{background:var(--navy);color:#fff;border-radius:12px;width:62px;height:62px;flex:none;display:grid;place-items:center;text-align:center;line-height:1.1}
+  .date b{font-size:21px;display:block}.date span{font-size:10px;color:var(--lime);font-weight:800;letter-spacing:.12em}
+  .msg{padding:12px 0;border-top:1px solid var(--line)}.mine{text-align:right}.bubble{display:inline-block;max-width:82%;padding:9px 12px;border-radius:14px;background:#eef3f8;font-size:13.5px;text-align:left}
+  .mine .bubble{background:#e9f7c3}
+  .tier{border:1px solid var(--line);border-radius:16px;padding:22px;background:#fff}.tier.hot{border:2px solid var(--navy)}
+  .price{font-size:36px;font-weight:850}.price small{font-size:14px;color:var(--mut)}
+  ul.ticks{list-style:none;padding:0;margin:16px 0}ul.ticks li{padding:7px 0;border-top:1px solid #eef2f5;font-size:14px}ul.ticks li:before{content:"✓ ";color:var(--lime2);font-weight:900}
+  .note{background:#fff8e6;border:1px solid #f3dfae;border-radius:12px;padding:12px 14px;font-size:13px;margin-top:14px}
+  .toast{position:fixed;right:18px;bottom:18px;background:var(--navy);color:#fff;padding:14px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:none;z-index:50;max-width:360px}
+  .toast b{color:var(--lime)}
+  .hidden{display:none!important}
+  footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
+  @media(max-width:900px){.layout,.hero,.twocol{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:560px){.stats{grid-template-columns:1fr}.hero{padding:24px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <div class="logo"><div class="ball">◉</div><div>Pickleball Partner Network<small>Find your next doubles partner</small></div></div>
+  <nav id="nav">
+    <button data-v="find" class="on">Find a Partner</button>
+    <button data-v="tournaments">Tournaments</button>
+    <button data-v="matches">Matches <span id="matchCount"></span></button>
+    <button data-v="messages">Messages</button>
+    <button data-v="profile">My Profile</button>
+    <button data-v="pricing" class="probtn">Go Pro</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Professional player matching · Tournament-first</div>
+      <h1>The right partner<br>changes the game.</h1>
+      <p>Find compatible doubles partners by verified DUPR rating, division eligibility, location,
+         playing style and availability — for tournaments <b>and</b> for the games between them.</p>
+      <div class="stats">
+        <div class="stat"><b id="stPlayers">12</b><span>Players near you (demo)</span></div>
+        <div class="stat"><b id="stMatches">0</b><span>Confirmed partnerships</span></div>
+        <div class="stat"><b>4.0–4.5</b><span>Your target band</span></div>
+      </div>
+    </div>
+    <div class="court">
+      <h3>Next up · NW Georgia Open</h3>
+      <div class="score"><span>Registration closes</span><b>Fri, 5:00 PM</b></div>
+      <div class="score"><span>Divisions</span><b>Men's · Women's · Mixed</b></div>
+      <div class="score"><span>Partner status</span><b id="heroPartner" style="color:var(--red)">Still needed</b></div>
+      <button class="btn lime" style="margin-top:12px" onclick="gotoView('tournaments')">Find a partner for this event →</button>
+    </div>
+  </section>
+
+  <!-- FIND -->
+  <section id="v-find" class="view on">
+    <div class="layout">
+      <aside class="card">
+        <h2>Matching criteria</h2><p class="sub">You set the rules. Hard filters apply first — a high score never overrides eligibility.</p>
+        <label>I'm looking for</label>
+        <div class="seg" id="fmtSeg">
+          <button data-f="Mixed" class="on">Mixed</button><button data-f="Men">Men's</button>
+          <button data-f="Women">Women's</button><button data-f="Any">Any</button>
+        </div>
+        <label>Partner gender (hard filter)</label>
+        <select id="fGender"><option value="">Any</option><option>Female</option><option>Male</option></select>
+        <label>DUPR range: <span id="duprLbl">3.5 – 5.0</span></label>
+        <input type="range" id="fMin" min="2.5" max="5.5" step="0.25" value="3.5">
+        <input type="range" id="fMax" min="2.5" max="5.5" step="0.25" value="5.0">
+        <label>Max distance</label>
+        <select id="fDist"><option value="10">Within 10 miles</option><option value="25" selected>Within 25 miles</option><option value="50">Within 50 miles</option><option value="999">Anywhere</option></select>
+        <label>Age division</label>
+        <select id="fAge"><option value="">Any age</option><option>Open</option><option>19+</option><option>40+</option><option>50+</option><option>60+</option></select>
+        <label>Preferred side</label>
+        <select id="fSide"><option value="">Either</option><option>Left</option><option>Right</option></select>
+        <label>Playing style</label>
+        <select id="fStyle"><option value="">Any</option><option>Aggressive</option><option>Defensive</option><option>Balanced</option></select>
+        <label>Availability</label>
+        <div id="fAvail">
+          <label class="chk"><input type="checkbox" value="Weekday evenings"> Weekday evenings</label>
+          <label class="chk"><input type="checkbox" value="Saturday mornings"> Saturday mornings</label>
+          <label class="chk"><input type="checkbox" value="Sunday afternoons"> Sunday afternoons</label>
+          <label class="chk"><input type="checkbox" value="Weekday mornings"> Weekday mornings</label>
+        </div>
+        <label>For tournament</label>
+        <select id="fTour"><option value="">Any / recreational</option></select>
+        <button class="btn lime" id="applyBtn" style="margin-top:18px">Update matches</button>
+        <button class="btn ghost" id="resetBtn" style="margin-top:8px">Reset filters</button>
+        <div class="note"><b>Scoring:</b> Skill 35% · Location 20% · Availability 15% · Style 15% · Goals 10% · Position 5%.
+        Both players' preferences are checked — a match must work for both sides.</div>
+      </aside>
+      <div>
+        <div class="toolbar"><h2>Compatible partners</h2><span class="pill lime" id="resCount"></span><span class="pill">Sorted by compatibility</span></div>
+        <div class="grid" id="results"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOURNAMENTS -->
+  <section id="v-tournaments" class="view">
+    <div class="card">
+      <h2>Tournaments</h2>
+      <p class="sub">Demo listings. In production these link out to PickleballTournaments.com registration —
+      partner data is only used with written API permission, never scraped.</p>
+      <div id="tourList"></div>
+    </div>
+  </section>
+
+  <!-- MATCHES -->
+  <section id="v-matches" class="view">
+    <div class="twocol">
+      <div class="card"><h2>Partner invitations</h2><p class="sub">Requests you send and receive.</p><div id="inviteList"><p class="sub">No invitations yet — send one from Find a Partner.</p></div></div>
+      <div class="card"><h2>Confirmed partnerships</h2><p class="sub">Schedule it, then add it to your calendar.</p><div id="confirmedList"><p class="sub">Nothing confirmed yet.</p></div></div>
+    </div>
+  </section>
+
+  <!-- MESSAGES -->
+  <section id="v-messages" class="view">
+    <div class="card" style="max-width:760px;margin:auto">
+      <h2>Messages</h2><p class="sub" id="msgWho">Confirm a partnership to start chatting about the game plan.</p>
+      <div id="thread"></div>
+      <div style="display:flex;gap:8px;margin-top:14px">
+        <input type="text" id="msgInput" placeholder="Message your partner…" style="flex:1">
+        <button class="btn sm lime" id="sendMsg" style="width:auto">Send</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFILE -->
+  <section id="v-profile" class="view">
+    <div class="twocol">
+      <div class="card">
+        <h2>My player profile</h2><p class="sub">This is who the matching engine looks for — save to re-score every match.</p>
+        <label>Full name</label><input type="text" id="meName">
+        <label>Location (city)</label><input type="text" id="meCity">
+        <label>Gender</label><select id="meGender"><option>Female</option><option>Male</option></select>
+        <label>Age</label><input type="number" id="meAge" min="14" max="90">
+        <label>DUPR — Doubles</label><input type="number" id="meDupr" min="2" max="7" step="0.05">
+        <label>DUPR — Singles</label><input type="number" id="meSingles" min="2" max="7" step="0.05">
+        <label>DUPR — Mixed</label><input type="number" id="meMixed" min="2" max="7" step="0.05">
+        <label>Preferred side</label><select id="meSide"><option>Right</option><option>Left</option><option>Either</option></select>
+        <label>Playing style</label><select id="meStyle"><option>Aggressive</option><option>Defensive</option><option>Balanced</option></select>
+        <label>Goal</label><select id="meGoal"><option>Competitive</option><option>Tournament</option><option>Recreational</option></select>
+        <button class="btn lime" id="saveProfile" style="margin-top:16px">Save profile &amp; re-score matches</button>
+      </div>
+      <div>
+        <div class="card"><h3>How you appear to partners</h3><div id="mePreview"></div></div>
+        <div class="card" style="margin-top:18px"><h3>Connected services</h3>
+          <div class="titem"><div style="flex:1"><b>DUPR</b><div class="meta">Rating source of record</div></div>
+            <span class="pill" id="duprStatus">Manual entry · Unverified</span></div>
+          <div class="titem"><div style="flex:1"><b>Google Calendar</b><div class="meta">Sync availability &amp; confirmed games</div></div>
+            <button class="btn sm ghost" onclick="connectCal(this)">Connect</button></div>
+          <div class="titem"><div style="flex:1"><b>Calendly</b><div class="meta">Share a booking link with a partner</div></div>
+            <button class="btn sm ghost" onclick="connectCal(this,'Calendly')">Connect</button></div>
+          <p class="sub" style="margin-top:10px">Production note: DUPR and tournament-platform APIs require partner approval.
+          The MVP works without them — ratings are entered manually and marked unverified until an API connection exists.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="v-pricing" class="view">
+    <div class="twocol" style="max-width:860px;margin:auto">
+      <div class="tier"><h3>Free</h3><div class="price">$0</div><p class="sub">Get found by partners</p>
+        <ul class="ticks"><li>Player profile &amp; rating display</li><li>Basic partner search</li><li>3 partner requests / month</li><li>Basic availability</li></ul>
+        <button class="btn ghost" onclick="toast('<b>Free plan</b> — this is your current plan.')">Current plan</button></div>
+      <div class="tier hot"><h3>Pro <span class="pill lime">Flagship</span></h3><div class="price">$9.99<small>/month</small></div><p class="sub">or $79.99/year</p>
+        <ul class="ticks"><li>Unlimited partner requests &amp; messaging</li><li>Advanced filters &amp; tournament matching</li><li>Compatibility insights (“why this match”)</li><li>Full calendar integration</li><li>Verified-rating badge (when DUPR API approved)</li></ul>
+        <button class="btn lime" onclick="document.getElementById('proBtn').disabled=false;toast('<b>Pro checkout</b> — connect Stripe in production to charge $9.99/mo. Demo only, no payment taken.')">Upgrade to Pro</button></div>
+    </div>
+    <div class="note" style="max-width:860px;margin:16px auto">Pricing is a hypothesis to validate in the pilot, not a validated willingness-to-pay figure.
+    Clubs/facilities ($49–$99/mo) are a later phase.</div>
+  </section>
+</main>
+<footer>Pickleball Partner Network — investor-demo prototype. Demo data only; not affiliated with DUPR or PickleballTournaments.com.</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const ME_KEY='ppn_me_v1', INV_KEY='ppn_state_v1';
+let me=JSON.parse(localStorage.getItem(ME_KEY)||'{"name":"Alex Morgan","city":"Rome, GA","gender":"Female","age":46,"dupr":4.25,"singles":3.9,"mixed":4.1,"side":"Right","style":"Balanced","goal":"Tournament","avail":["Saturday mornings","Weekday evenings"]}');
+const TOURNAMENTS=[
+ {id:'nwga',name:'NW Georgia Open — Rome, GA',date:'2026-09-12',label:'Sat, Sep 12',divisions:['Women\'s Doubles 4.0','Mixed Doubles 4.0','Men\'s Doubles 4.5'],url:'https://pickleballtournaments.com'},
+ {id:'chatt',name:'Chattanooga Riverbend Classic',date:'2026-10-03',label:'Sat, Oct 3',divisions:['Mixed Doubles 19+','Women\'s Doubles 50+'],url:'https://pickleballtournaments.com'},
+ {id:'atl',name:'Atlanta Fall Championships',date:'2026-11-14',label:'Sat, Nov 14',divisions:['Men\'s Doubles Open','Mixed Doubles 40+'],url:'https://pickleballtournaments.com'}];
+const PLAYERS=[
+ {id:1,name:'Sarah Chen',gender:'Female',age:42,city:'Rome, GA',dist:6,dupr:4.3,singles:3.8,mixed:4.2,side:'Left',style:'Defensive',goal:'Tournament',avail:['Saturday mornings','Sunday afternoons'],tour:'nwga',verified:true,rel:97,color:'#2563eb',exp:'6 yrs · 40+ tournaments'},
+ {id:2,name:'Marcus Webb',gender:'Male',age:38,city:'Cartersville, GA',dist:18,dupr:4.4,singles:4.1,mixed:4.35,side:'Right',style:'Aggressive',goal:'Tournament',avail:['Saturday mornings','Weekday evenings'],tour:'nwga',verified:true,rel:94,color:'#7c3aed',exp:'8 yrs · PPA qualifier'},
+ {id:3,name:'Priya Nair',gender:'Female',age:51,city:'Dalton, GA',dist:24,dupr:4.0,singles:3.5,mixed:3.9,side:'Right',style:'Balanced',goal:'Competitive',avail:['Weekday mornings','Saturday mornings'],tour:'nwga',verified:true,rel:99,color:'#db2777',exp:'5 yrs · 50+ division'},
+ {id:4,name:'James Okafor',gender:'Male',age:55,city:'Rome, GA',dist:4,dupr:3.9,singles:3.4,mixed:4.0,side:'Left',style:'Defensive',goal:'Competitive',avail:['Sunday afternoons','Weekday evenings'],tour:'',verified:false,rel:88,color:'#0891b2',exp:'4 yrs · league play'},
+ {id:5,name:'Elena Ruiz',gender:'Female',age:34,city:'Chatsworth, GA',dist:21,dupr:4.6,singles:4.3,mixed:4.5,side:'Right',style:'Aggressive',goal:'Tournament',avail:['Saturday mornings'],tour:'chatt',verified:true,rel:92,color:'#c2410c',exp:'10 yrs · Open division'},
+ {id:6,name:'Tom Becker',gender:'Male',age:62,city:'Calhoun, GA',dist:15,dupr:4.1,singles:3.6,mixed:4.0,side:'Either',style:'Balanced',goal:'Competitive',avail:['Weekday mornings','Sunday afternoons'],tour:'',verified:true,rel:96,color:'#475569',exp:'7 yrs · 60+ division'},
+ {id:7,name:'Grace Liu',gender:'Female',age:29,city:'Atlanta, GA',dist:58,dupr:4.8,singles:4.5,mixed:4.7,side:'Left',style:'Aggressive',goal:'Tournament',avail:['Saturday mornings','Weekday evenings'],tour:'atl',verified:true,rel:95,color:'#0f766e',exp:'9 yrs · pro circuit'},
+ {id:8,name:'David Park',gender:'Male',age:44,city:'Rome, GA',dist:8,dupr:3.6,singles:3.2,mixed:3.7,side:'Right',style:'Defensive',goal:'Recreational',avail:['Weekday evenings'],tour:'',verified:false,rel:90,color:'#b45309',exp:'3 yrs · recreational'},
+ {id:9,name:'Maria Santos',gender:'Female',age:47,city:'Cartersville, GA',dist:19,dupr:4.25,singles:3.9,mixed:4.15,side:'Left',style:'Balanced',goal:'Tournament',avail:['Saturday mornings','Sunday afternoons'],tour:'nwga',verified:true,rel:98,color:'#be185d',exp:'6 yrs · 25 tournaments'},
+ {id:10,name:'Chris Donovan',gender:'Male',age:36,city:'Chattanooga, TN',dist:44,dupr:4.3,singles:4.0,mixed:4.2,side:'Right',style:'Aggressive',goal:'Tournament',avail:['Weekday evenings','Saturday mornings'],tour:'chatt',verified:true,rel:91,color:'#1d4ed8',exp:'7 yrs · 4.5 division'},
+ {id:11,name:'Hannah Cole',gender:'Female',age:53,city:'Dalton, GA',dist:26,dupr:3.8,singles:3.3,mixed:3.85,side:'Either',style:'Defensive',goal:'Recreational',avail:['Sunday afternoons'],tour:'',verified:false,rel:93,color:'#6d28d9',exp:'4 yrs · open play'},
+ {id:12,name:'Ryan Mitchell',gender:'Male',age:49,city:'Rome, GA',dist:5,dupr:4.5,singles:4.2,mixed:4.4,side:'Left',style:'Aggressive',goal:'Tournament',avail:['Saturday mornings','Weekday evenings'],tour:'nwga',verified:true,rel:89,color:'#0369a1',exp:'11 yrs · senior pro'}];
+let state=JSON.parse(localStorage.getItem(INV_KEY)||'{"invites":{},"threads":{},"partnerId":null}');
+const saveState=()=>localStorage.setItem(INV_KEY,JSON.stringify(state));
+const initials=n=>n.split(' ').map(w=>w[0]).slice(0,2).join('');
+const ageDiv=a=>a>=60?'60+':a>=50?'50+':a>=40?'40+':a>=19?'19+':'Open';
+function score(p,f){
+  const skill=Math.max(0,100-Math.abs(p.dupr-me.dupr)*45);
+  const dist=Math.max(0,100-p.dist*1.6);
+  const shared=me.avail.filter(a=>p.avail.includes(a)).length;
+  const avail=f.avail.length? (p.avail.some(a=>f.avail.includes(a))?100:25) : Math.min(100,shared*45+20);
+  const style=p.style===me.style?100:(p.style==='Balanced'||me.style==='Balanced'?75:55);
+  const goals=p.goal===me.goal?100:(p.goal==='Recreational'||me.goal==='Recreational'?60:80);
+  const side=(p.side==='Either'||me.side==='Either'||p.side!==me.side)?100:45;
+  const total=Math.round(skill*.35+dist*.20+avail*.15+style*.15+goals*.10+side*.05);
+  return {total,skill:Math.round(skill),dist:Math.round(dist)};
+}
+function filtered(){
+  const f={fmt:document.querySelector('#fmtSeg .on').dataset.f,gender:$('fGender').value,min:+$('fMin').value,max:+$('fMax').value,
+    dist:+$('fDist').value,age:$('fAge').value,side:$('fSide').value,style:$('fStyle').value,tour:$('fTour').value,
+    avail:[...document.querySelectorAll('#fAvail input:checked')].map(i=>i.value)};
+  return PLAYERS.filter(p=>{
+    if(f.fmt==='Mixed'&&p.gender===me.gender) return false;
+    if(f.fmt==='Men'&&p.gender!=='Male') return false;
+    if(f.fmt==='Women'&&p.gender!=='Female') return false;
+    if(f.gender&&p.gender!==f.gender) return false;
+    if(p.dupr<f.min||p.dupr>f.max) return false;
+    if(p.dist>f.dist) return false;
+    if(f.age&&ageDiv(p.age)!==f.age&&!(f.age==='Open')) return false;
+    if(f.side&&p.side!==f.side&&p.side!=='Either') return false;
+    if(f.style&&p.style!==f.style) return false;
+    if(f.tour&&p.tour!==f.tour) return false;
+    return true;
+  }).map(p=>({p,s:score(p,f)})).filter(x=>x.s.total>=50).sort((a,b)=>b.s.total-a.s.total);
+}
+function why(p,s){
+  const bits=[];
+  if(Math.abs(p.dupr-me.dupr)<=0.25)bits.push(`DUPR ${p.dupr.toFixed(2)} — within ${Math.abs(p.dupr-me.dupr).toFixed(2)} of yours (${me.dupr.toFixed(2)})`);
+  if(p.side!==me.side||p.side==='Either')bits.push(`complementary side preference (${p.side.toLowerCase()} vs your ${me.side.toLowerCase()})`);
+  const shared=me.avail.filter(a=>p.avail.includes(a));
+  if(shared.length)bits.push(`both free: ${shared.join(', ')}`);
+  bits.push(`${p.style.toLowerCase()} style · ${p.goal.toLowerCase()} goals · ${p.dist} mi away`);
+  return bits.slice(0,3).join(' · ');
+}
+function render(){
+  const rows=filtered(); $('resCount').textContent=rows.length+' players';
+  $('stPlayers').textContent=PLAYERS.length;
+  if(!rows.length){$('results').innerHTML='<div class="card empty" style="grid-column:1/-1"><b>No players match those hard filters.</b><br>Widen distance or the DUPR range — eligibility rules can\'t be scored around.</div>';return;}
+  $('results').innerHTML=rows.map(({p,s})=>{
+    const st=state.invites[p.id]||'none';
+    const btn=st==='sent'?'<button class="btn ghost" disabled>Invitation sent ✓</button>'
+      :st==='confirmed'?'<button class="btn lime" onclick="gotoView(\'messages\')">Confirmed — message →</button>'
+      :`<button class="btn lime" onclick="invite(${p.id})">Send partner invitation</button>`;
+    return `<article class="card player">
+      <div class="phead"><div class="ava" style="background:${p.color}">${initials(p.name)}</div>
+        <div><div class="pname">${p.name}</div><div class="meta">${p.city} · ${p.dist} mi · Age ${p.age} (${ageDiv(p.age)})</div>
+        <div class="ver">${p.verified?'✓ DUPR verified':'Rating unverified'}</div></div></div>
+      <div class="scorebar"><div class="ring" style="--p:${s.total}"><i>${s.total}</i></div>
+        <div style="flex:1"><b style="font-size:13px">Compatibility</b><div class="meta">Skill ${s.skill} · Location ${s.dist} · Reliability ${p.rel}</div>
+        <div class="bar" style="margin-top:6px"><i style="width:${s.total}%"></i></div></div></div>
+      <div class="ratings"><div><b>${p.dupr.toFixed(2)}</b><span>Doubles</span></div><div><b>${p.singles.toFixed(2)}</b><span>Singles</span></div><div><b>${p.mixed.toFixed(2)}</b><span>Mixed</span></div></div>
+      <div class="tags"><span class="tag">${p.side} side</span><span class="tag">${p.style}</span><span class="tag">${p.goal}</span><span class="tag">${p.exp}</span></div>
+      <div class="why"><b>Why this match</b>${why(p,s)}</div>
+      <div class="pfoot">${btn}<button class="btn ghost sm" onclick="gotoView('profile')">Profile</button></div>
+    </article>`}).join('');
+}
+window.invite=id=>{
+  state.invites[id]='sent';saveState();renderMatches();
+  const p=PLAYERS.find(x=>x.id===id);
+  toast(`<b>Invitation sent to ${p.name}.</b> Demo: they typically respond within a day.`);
+  setTimeout(()=>{state.invites[id]='confirmed';state.partnerId=id;saveState();render();renderMatches();renderThread();
+    $('heroPartner').textContent='Confirmed ✓';$('heroPartner').style.color='#15803d';
+    toast(`<b>${p.name} accepted!</b> Partnership confirmed — open Messages to coordinate, or schedule from Matches.`)},1800);
+};
+function renderMatches(){
+  const sent=Object.entries(state.invites).filter(([,v])=>v!=='none');
+  const conf=sent.filter(([,v])=>v==='confirmed');
+  $('matchCount').textContent=conf.length?`(${conf.length})`:'';
+  $('stMatches').textContent=conf.length;
+  $('inviteList').innerHTML=sent.length?sent.map(([id,v])=>{const p=PLAYERS.find(x=>x.id==id);
+    return `<div class="titem"><div class="ava" style="background:${p.color};width:44px;height:44px;font-size:15px">${initials(p.name)}</div>
+    <div style="flex:1"><b>${p.name}</b><div class="meta">DUPR ${p.dupr.toFixed(2)} · ${p.city}</div></div>
+    <span class="pill ${v==='confirmed'?'lime':''}">${v==='confirmed'?'Confirmed ✓':'Awaiting reply'}</span></div>`}).join('')
+    :'<p class="sub">No invitations yet — send one from Find a Partner.</p>';
+  $('confirmedList').innerHTML=conf.length?conf.map(([id])=>{const p=PLAYERS.find(x=>x.id==id);
+    return `<div class="titem"><div style="flex:1"><b>Partnership with ${p.name}</b>
+      <div class="meta">${me.name} + ${p.name} · ${p.tour?TOURNAMENTS.find(t=>t.id===p.tour).name:'Recreational game'}</div>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+        <button class="btn sm lime" onclick="schedule(${p.id})">Propose Saturday 9:00 AM</button>
+        <button class="btn sm ghost" onclick="gotoView('messages')">Message</button></div>
+      <div class="meta" id="sched-${p.id}" style="margin-top:8px"></div></div></div>`}).join('')
+    :'<p class="sub">Nothing confirmed yet.</p>';
+}
+window.schedule=id=>{
+  const p=PLAYERS.find(x=>x.id===id);
+  const when=new Date(); when.setDate(when.getDate()+((6-when.getDay()+7)%7||7)); when.setHours(9,0,0,0);
+  const fmt=d=>d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+  const end=new Date(when.getTime()+2*3600e3);
+  const gcal=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Pickleball with '+p.name)}&dates=${fmt(when)}/${fmt(end)}&details=${encodeURIComponent('PPN partnership session')}&location=${encodeURIComponent(p.city)}`;
+  $('sched-'+id).innerHTML=`Proposed <b>${when.toDateString()} 9:00–11:00 AM</b> · <a href="${gcal}" target="_blank" rel="noopener"><b>Add to Google Calendar →</b></a>`;
+  toast(`<b>Time proposed</b> to ${p.name}. They'll confirm in Messages.`);
+  addMsg(id,'me',`Hi ${p.name.split(' ')[0]} — proposed Saturday 9:00 AM in ${p.city}. Works for you? Added a calendar hold on my side.`);
+  setTimeout(()=>addMsg(id,'them',`Saturday 9 works for me. See you there — I'll bring extra balls.`),1200);
+};
+function renderThread(){
+  const id=state.partnerId; const p=PLAYERS.find(x=>x.id===id);
+  $('msgWho').textContent=p?`Conversation with ${p.name} · DUPR ${p.dupr.toFixed(2)} · ${p.side} side`:'Confirm a partnership to start chatting about the game plan.';
+  $('thread').innerHTML=id?(state.threads[id]||[]).map(m=>`<div class="msg ${m.who==='me'?'mine':''}"><span class="bubble">${m.text}</span></div>`).join('')||'<p class="sub">No messages yet — say hello and agree on strategy, side and warm-up time.</p>':'';
+}
+function addMsg(id,who,text){(state.threads[id]=state.threads[id]||[]).push({who,text});saveState();renderThread();}
+$('sendMsg').onclick=()=>{const v=$('msgInput').value.trim();if(!v||!state.partnerId)return;$('msgInput').value='';
+  addMsg(state.partnerId,'me',v);const p=PLAYERS.find(x=>x.id===state.partnerId);
+  setTimeout(()=>addMsg(p.id,'them','Sounds good — let\'s lock that in. Looking forward to playing together!'),1400);};
+$('msgInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('sendMsg').click()});
+function toast(html){const t=$('toast');t.innerHTML=html;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',4200);}
+function gotoView(v){document.querySelectorAll('.view').forEach(s=>s.classList.remove('on'));$('v-'+v).classList.add('on');
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));window.scrollTo({top:0,behavior:'smooth'});}
+window.gotoView=gotoView;
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>gotoView(b.dataset.v));
+document.querySelectorAll('#fmtSeg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#fmtSeg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');render();});
+['fGender','fDist','fAge','fSide','fStyle','fTour'].forEach(id=>$(id).addEventListener('change',render));
+document.querySelectorAll('#fAvail input').forEach(i=>i.addEventListener('change',render));
+const updLbl=()=>{$('duprLbl').textContent=`${(+$('fMin').value).toFixed(2).replace(/0$/,'')} – ${(+$('fMax').value).toFixed(2).replace(/0$/,'')}`;render();};
+$('fMin').oninput=$('fMax').oninput=updLbl;
+$('applyBtn').onclick=render;
+$('resetBtn').onclick=()=>{$('fGender').value='';$('fMin').value=3.5;$('fMax').value=5;$('fDist').value=25;$('fAge').value='';$('fSide').value='';$('fStyle').value='';$('fTour').value='';
+  document.querySelectorAll('#fAvail input').forEach(i=>i.checked=false);updLbl();};
+function renderTournaments(){
+  $('tourList').innerHTML=TOURNAMENTS.map(t=>`<div class="titem">
+    <div class="date"><span>${t.label.split(' ')[0].toUpperCase()}</span><b>${t.label.split(' ')[1]}</b></div>
+    <div style="flex:1"><b>${t.name}</b><div class="meta">${t.divisions.join(' · ')}</div>
+    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+      <button class="btn sm lime" onclick="findFor('${t.id}')">Find a partner for this event</button>
+      <a class="btn sm ghost" style="text-decoration:none;display:inline-block" href="${t.url}" target="_blank" rel="noopener">Register on PickleballTournaments.com ↗</a></div></div></div>`).join('');
+}
+window.findFor=id=>{$('fTour').value=id;gotoView('find');render();toast('<b>Showing partners</b> who listed this tournament.');};
+function connectCal(btn,name='Google Calendar'){btn.textContent='Connected ✓';btn.disabled=true;
+  toast(`<b>${name} connected.</b> In production this uses OAuth — availability syncs both ways.`);}
+function fillProfile(){
+  $('meName').value=me.name;$('meCity').value=me.city;$('meGender').value=me.gender;$('meAge').value=me.age;
+  $('meDupr').value=me.dupr;$('meSingles').value=me.singles;$('meMixed').value=me.mixed;$('meSide').value=me.side;$('meStyle').value=me.style;$('meGoal').value=me.goal;
+  previewMe();
+}
+function previewMe(){
+  $('mePreview').innerHTML=`<div class="phead" style="padding:4px 0 0"><div class="ava" style="background:#0b1e35">${initials(me.name)}</div>
+  <div><div class="pname">${me.name}</div><div class="meta">${me.city} · Age ${me.age} (${ageDiv(me.age)}) · ${me.side} side · ${me.style}</div>
+  <div class="meta">DUPR doubles <b>${(+me.dupr).toFixed(2)}</b> · singles ${(+me.singles).toFixed(2)} · mixed ${(+me.mixed).toFixed(2)}</div></div></div>`;
+}
+$('saveProfile').onclick=()=>{
+  me={...me,name:$('meName').value||me.name,city:$('meCity').value||me.city,gender:$('meGender').value,age:+$('meAge').value||me.age,
+    dupr:+$('meDupr').value,singles:+$('meSingles').value,mixed:+$('meMixed').value,side:$('meSide').value,style:$('meStyle').value,goal:$('meGoal').value};
+  localStorage.setItem(ME_KEY,JSON.stringify(me));previewMe();render();gotoView('find');
+  toast('<b>Profile saved.</b> Matches re-scored against your updated rating and preferences.');
+};
+// init
+$('fTour').innerHTML='<option value="">Any / recreational</option>'+TOURNAMENTS.map(t=>`<option value="${t.id}">${t.name}</option>`).join('');
+if(state.partnerId){$('heroPartner').textContent='Confirmed ✓';$('heroPartner').style.color='#15803d';}
+fillProfile();renderTournaments();render();renderMatches();renderThread();updLbl();
+</script>
+</body>
+</html>
