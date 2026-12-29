@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pickleball Partner Network — Find your next doubles partner</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
   :root{--navy:#0b1e35;--navy2:#122c4c;--lime:#b8e62e;--lime2:#8fce00;--ink:#16202e;--mut:#677586;--line:#dfe6ec;--bg:#f4f6f8;--card:#fff;--gold:#c99a2e;--red:#c2410c}
   *{box-sizing:border-box} body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
@@ -75,6 +77,7 @@
   .note{background:#fff8e6;border:1px solid #f3dfae;border-radius:12px;padding:12px 14px;font-size:13px;margin-top:14px}
   .toast{position:fixed;right:18px;bottom:18px;background:var(--navy);color:#fff;padding:14px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:none;z-index:50;max-width:360px}
   .toast b{color:var(--lime)}
+  .venue h3{margin:0}.venue .sess{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid #eef2f5;padding:9px 0;font-size:13px}
   .hidden{display:none!important}
   footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
   @media(max-width:900px){.layout,.hero,.twocol{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}}
@@ -86,6 +89,7 @@
   <div class="logo"><div class="ball">◉</div><div>Pickleball Partner Network<small>Find your next doubles partner</small></div></div>
   <nav id="nav">
     <button data-v="find" class="on">Find a Partner</button>
+    <button data-v="venues">Venues</button>
     <button data-v="tournaments">Tournaments</button>
     <button data-v="matches">Matches <span id="matchCount"></span></button>
     <button data-v="messages">Messages</button>
@@ -167,6 +171,18 @@
       <p class="sub">Demo listings. In production these link out to PickleballTournaments.com registration —
       partner data is only used with written API permission, never scraped.</p>
       <div id="tourList"></div>
+    </div>
+  </section>
+
+  <!-- VENUES -->
+  <section id="v-venues" class="view">
+    <div class="card">
+      <h2>Venues &amp; open play</h2>
+      <p class="sub">Where the matches actually happen. Tap a venue to see it on the map, or book an open-play session onto your calendar. <i>Demo listings — production venues are confirmed with each facility.</i></p>
+      <div id="map" style="height:340px;border-radius:14px;overflow:hidden;border:1px solid var(--line);z-index:0"></div>
+      <div class="grid" id="venueList" style="margin-top:16px"></div>
+      <h3 style="margin-top:22px">Your booked sessions</h3>
+      <div id="venueBookings"><p class="sub">Nothing booked yet — pick a session above.</p></div>
     </div>
   </section>
 
@@ -375,7 +391,8 @@ $('sendMsg').onclick=()=>{const v=$('msgInput').value.trim();if(!v||!state.partn
 $('msgInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('sendMsg').click()});
 function toast(html){const t=$('toast');t.innerHTML=html;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',4200);}
 function gotoView(v){document.querySelectorAll('.view').forEach(s=>s.classList.remove('on'));$('v-'+v).classList.add('on');
-  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));window.scrollTo({top:0,behavior:'smooth'});}
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));window.scrollTo({top:0,behavior:'smooth'});
+  if(v==='venues')initVenuesMap();}
 window.gotoView=gotoView;
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>gotoView(b.dataset.v));
 document.querySelectorAll('#fmtSeg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#fmtSeg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');render();});
@@ -413,10 +430,54 @@ $('saveProfile').onclick=()=>{
   localStorage.setItem(ME_KEY,JSON.stringify(me));previewMe();render();gotoView('find');
   toast('<b>Profile saved.</b> Matches re-scored against your updated rating and preferences.');
 };
+/* Venues + interactive map (Leaflet / OpenStreetMap) */
+const VENUES=[
+ {name:'Capron Park Courts',city:'Rome, GA',dist:5,lat:34.257,lng:-85.165,courts:8,surface:'Outdoor hard',indoor:false,fee:'$5 open play',sessions:[['Saturday','9:00 AM','Open Play — all levels'],['Tuesday','6:00 PM','League night 3.5+']]},
+ {name:'Lakepoint Sports Complex',city:'Emerson, GA',dist:32,lat:34.083,lng:-84.549,courts:24,surface:'Outdoor hard + indoor',indoor:true,fee:'Club rates',sessions:[['Saturday','8:00 AM','Tournament prep'],['Sunday','10:00 AM','Open Play — all levels']]},
+ {name:'Dalton Pro Courts',city:'Dalton, GA',dist:26,lat:34.771,lng:-84.970,courts:6,surface:'Indoor sport court',indoor:true,fee:'$8 drop-in',sessions:[['Weekday','7:00 AM','Morning drill & play'],['Sunday','2:00 PM','Open Play — all levels']]},
+ {name:'Chattanooga Riverfront Courts',city:'Chattanooga, TN',dist:44,lat:35.045,lng:-85.309,courts:12,surface:'Outdoor hard',indoor:false,fee:'Free public courts',sessions:[['Saturday','9:00 AM','Open Play — all levels'],['Thursday','6:30 PM','Mixed doubles social']]},
+ {name:'Calhoun Rec Center',city:'Calhoun, GA',dist:15,lat:34.500,lng:-84.941,courts:4,surface:'Indoor gym',indoor:true,fee:'$4 drop-in',sessions:[['Tuesday','6:00 PM','Open Play — all levels'],['Saturday','11:00 AM','Beginner friendly']]}];
+let venueMap=null,venueMarkers={};
+function renderVenues(){
+  $('venueList').innerHTML=VENUES.map((v,i)=>`<article class="card venue">
+    <h3>${v.name}</h3><div class="meta">${v.city} · ${v.dist} mi from you</div>
+    <div class="tags" style="padding:10px 0 2px"><span class="tag">${v.courts} courts</span><span class="tag">${v.surface}</span><span class="tag">${v.indoor?'Indoor':'Outdoor'}</span><span class="tag">${v.fee}</span></div>
+    ${v.sessions.map((s,j)=>`<div class="sess"><span><b>${s[0]} ${s[1]}</b><br><span class="meta">${s[2]}</span></span>
+      <button class="btn sm lime" onclick="bookSession(${i},${j})">Book</button></div>`).join('')}
+    <button class="btn ghost sm" style="margin-top:10px" onclick="showVenue(${i})">Show on map ↑</button>
+  </article>`).join('');
+}
+function initVenuesMap(){
+  if(venueMap||typeof L==='undefined'){if(venueMap)setTimeout(()=>venueMap.invalidateSize(),60);return;}
+  venueMap=L.map('map').setView([34.5,-85.0],9);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap contributors'}).addTo(venueMap);
+  VENUES.forEach((v,i)=>{
+    const m=L.circleMarker([v.lat,v.lng],{radius:10,color:'#0b1e35',fillColor:'#b8e62e',fillOpacity:.9,weight:2}).addTo(venueMap);
+    m.bindPopup(`<b>${v.name}</b><br>${v.city} · ${v.courts} courts<br>${v.surface} · ${v.fee}`);
+    venueMarkers[i]=m;
+  });
+  setTimeout(()=>venueMap.invalidateSize(),60);
+}
+window.showVenue=i=>{initVenuesMap();const v=VENUES[i];venueMap.flyTo([v.lat,v.lng],12);venueMarkers[i].openPopup();
+  $('map').scrollIntoView({behavior:'smooth',block:'center'});};
+const bookings=[];
+window.bookSession=(i,j)=>{
+  const v=VENUES[i],s=v.sessions[j];
+  const days={'Sunday':0,'Monday':1,'Tuesday':2,'Wednesday':3,'Thursday':4,'Friday':5,'Saturday':6};
+  const when=new Date();const target=days[s[0]]??6;
+  let add=(target-when.getDay()+7)%7; if(add===0)add=7; when.setDate(when.getDate()+add);
+  const t=s[1].match(/(\d+):(\d+)\s*(AM|PM)/);let h=+t[1]%12;if(t[3]==='PM')h+=12;when.setHours(h,+t[2],0,0);
+  const end=new Date(when.getTime()+2*3600e3);const fmt=d=>d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+  const gcal=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(s[2]+' — '+v.name)}&dates=${fmt(when)}/${fmt(end)}&location=${encodeURIComponent(v.city)}&details=${encodeURIComponent('Booked via Pickleball Partner Network')}`;
+  bookings.push({v:v.name,s:when.toDateString()+' · '+s[1],label:s[2],gcal});
+  $('venueBookings').innerHTML=bookings.map(b=>`<div class="titem"><div style="flex:1"><b>${b.label}</b> — ${b.v}<div class="meta">${b.s}</div></div><a class="btn sm lime" style="text-decoration:none;display:inline-block" href="${b.gcal}" target="_blank" rel="noopener">Add to Google Calendar →</a></div>`).join('');
+  toast(`<b>Session booked.</b> ${s[0]} at ${v.name} — add it to your calendar below.`);
+};
+
 // init
 $('fTour').innerHTML='<option value="">Any / recreational</option>'+TOURNAMENTS.map(t=>`<option value="${t.id}">${t.name}</option>`).join('');
 if(state.partnerId){$('heroPartner').textContent='Confirmed ✓';$('heroPartner').style.color='#15803d';}
-fillProfile();renderTournaments();render();renderMatches();renderThread();updLbl();
+fillProfile();renderTournaments();renderVenues();render();renderMatches();renderThread();updLbl();
 </script>
 </body>
 </html>
