@@ -106,3 +106,49 @@ Rough planning ranges: clickable prototype $1.5–5k · lean MVP $15–30k · pr
 - Investor role: equity-only funder vs operating partner (changes structure/presentation).
 - Trademark/domain clearance for "Pickleball Partner Network."
 - Pilot city lock-in and founding club partnerships.
+
+## 14. Target investor ladder
+Investors are approached in sequence — each rung funds the traction the next rung requires.
+Do not pitch a higher rung before the rung below is closed.
+
+| Rung | Who | Target deal | Gate to approach | Status |
+|---|---|---|---|---|
+| 1. Community angels | AI Lounge investor pipeline (incl. Zaza Pachulia's syndicate network) | $25k for 10% equity ($250k post-money) | Live prototype + pro advisor approval | Prototype live; approved by Jack Moss, Professional Pickleball Player. Listing drafted, ready to post. |
+| 2. Pilot proof | — (milestone, not money) | NW Georgia pilot: 100–200 players, confirmed partnerships that result in real games/tournaments | Rung 1 closed; Jack Moss club/tournament introductions | Pending rung 1 |
+| 3. Strategic sports-tech seed | HBSE Ventures (hbse.vc) / Bolt Ventures (David Blitzer's family office) | Multi-million seed participation | Pilot metrics + repeat usage; warm intro preferred (via Zaza syndicate or Jack's network) | Future — Blitzer already invested in racket sports (Ballers $20M Series A, 2025) |
+| 4. Ecosystem strategics | DUPR / PickleballTournaments.com (Pickleball.com) / PPA ecosystem | Partnership, distribution, or acquisition | Default partner layer in launch metros; partnership-history/reliability data graph | Long-term upside case |
+
+Notes:
+- Zaza Pachulia: former Atlanta Hawks center, two-time NBA champion, Bay Area angel (sports tech:
+  Shoot 360, Kabata, KLIPY). On AI Lounge (`ai.lounge.ai/investors/zaza-pachulia`); public channels:
+  LinkedIn (`linkedin.com/in/zazapachulia`), X `@zaza27`. Joins syndicates; no published check size.
+  Contact via AI Lounge listing + LinkedIn connection note; no DM access confirmed without Premium.
+- David Blitzer: co-founder, Harris Blitzer Sports & Entertainment (Philadelphia 76ers, NJ Devils,
+  Washington Commanders group); Bolt Ventures family office; HBSE Ventures. Typical seed
+  participation is well above a $25k community round — approach only with pilot traction (rung 3+).
+- Never pitch rung 3/4 with prototype-only claims. The ladder is the credibility story: rung 1
+  funds the pilot, the pilot earns rung 3.
+
+### Named AI Lounge targets (researched Dec 2026) — for the $25k rung-1 round
+
+Priority order for the $25k syndicate. Check sizes are mostly unpublished; where noted they are
+third-party estimates, not confirmed offers.
+
+| Priority | Investor | Fit for $25k PPN round | Notes |
+|---|---|---|---|
+| 1 | Shachar Scott (Los Angeles) | **High** | Ex-Meta/Snap/Bumble marketing exec (now Sunbit CMO); joined $4M seed syndicate for swsh (fan engagement / connecting event-goers) in Jun 2026 as one of many angels — exactly the small-ticket syndicate pattern PPN needs. Consumer/community matching adjacency. LinkedIn: `linkedin.com/in/shacharscott` |
+| 2 | Julie Eddleman (Cincinnati) | **High** | Women's-sports investor (Angel City FC, Just Women's Sports, WPBL) + ex-P&G/Google/DoubleVerify marketing chief. Angle: women's + mixed doubles (43% of players are women) and go-to-market help beyond the check. LinkedIn: `linkedin.com/in/julie-eddleman-158204b6` |
+| 3 | Peter Kadas | **Medium** | Joined Swish Basket's $3.2M pre-seed (AI sports data) as a participant, not lead — pre-seed stage fit is perfect. Caution: identity/contact channel unconfirmed publicly; warm intro via AI Lounge preferred. |
+| 4 | Taylor Host (Michigan) | **Medium-low** | Operator, not proven investor: co-founded Miro AI (sports computer vision), acquired by Greenfly 2023; only ~1 recorded personal investment, no check size public. Value is operator advice/network, check uncertain. |
+| 5 | David Sargeant (London) | **Low-medium** | Real early-stage sports-tech angel (20+ startups, exits to Sportradar/Entain); third-party listed check range $50k–$250k — larger than a $25k slice. Thesis is sports betting/iGaming, not participant sports. Syndicate participant at best. |
+| 6 | Craig Fletcher (UK) | **Low** | Esports/gaming tournaments expert (founded Multiplay/Insomnia); disclosed single-angel check $125k (Raw Fury, 2018) — oversized for rung 1 and sector is games, not real-world sport. Tournament-operations perspective only. |
+| 7 | Oluwatosin Abiodun Falae (Nigeria) | **Low** | Football scout/founder (Royal Football Academy, ScoutIQ Africa); ~1 recorded investment; thesis is African football talent/youth development. Geography + sector mismatch for a NW Georgia pickleball pilot. |
+| — | Zaza Pachulia | **High (already identified)** | Former Hawks center, sports-tech angel (Shoot 360, Kabata, KLIPY), on AI Lounge. Tag in pipeline listing + LinkedIn connection note. See rung 1. |
+| Rung 3+ | David Blitzer (Bolt Ventures / HBSE Ventures) | Not a $25k check | Multi-million seed participation; racket-sports proof point: Ballers $20M Series A (2025). Approach after pilot traction. |
+| Rung 3+ | Ted Leonsis (Monumental Sports) | Not a $25k check | Team owner; led a $6M seed in 2026 per AI Lounge list. Strategic later. |
+| Rung 3+ | Mark Cuban | Lottery ticket only | Lists sports tech, invests pre-seed onward; inbound access effectively nil. Tagging in AI Lounge costs nothing; do not plan around him. |
+
+Strategy: fill the $25k from priorities 1–3 (+ Zaza's syndicate network) in small tickets;
+use Sargeant/Host as advisor-flavored participants if they engage; reserve Blitzer/Leonsis for
+the post-pilot seed conversation. Screenshot list was truncated at Mark Cuban — append any
+remaining names when available.
