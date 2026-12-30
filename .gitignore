@@ -1,0 +1,14 @@
+# Secrets — never commit
+credentials.local.json
+*.local.json
+.env
+.env.*
+
+# Downloaded GCP OAuth client JSON (contains client secret)
+client_secret*.json
+pickleball-partner-network-*.json
+
+# Dependencies / OS
+node_modules/
+.DS_Store
+Thumbs.db
