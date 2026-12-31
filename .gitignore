@@ -12,3 +12,11 @@ pickleball-partner-network-*.json
 node_modules/
 .DS_Store
 Thumbs.db
+
+# Team photos — personal, never commit to the public repo
+deck/assets/tyler.jpg
+deck/assets/jack.jpg
+
+# Photo variant of the deck (build with PPN_PHOTOS=1) — local only
+PPN_Investor_Deck_photos.pptx
+PPN_Investor_Deck_photos.pdf
